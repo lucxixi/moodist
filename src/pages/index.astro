@@ -1,0 +1,21 @@
+---
+import Layout from '@/layouts/layout.astro';
+
+import About from '@/components/about.astro';
+import Source from '@/components/source.astro';
+import Footer from '@/components/footer.astro';
+
+import { App } from '@/components/app';
+import { LanguageToggle } from '@/components/language-toggle';
+---
+
+<Layout
+  title="Moodist: 专注与放松的氛围声"
+  description="Moodist 是一个轻量氛围声网页，可以叠加自然、雨声、城市、白噪音等声音，为工作、阅读、休息和睡前时刻调出合适的声音背景。"
+>
+  <LanguageToggle client:load />
+  <App client:load />
+  <About />
+  <Source />
+  <Footer />
+</Layout>

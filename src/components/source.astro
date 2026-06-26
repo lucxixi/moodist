@@ -1,0 +1,109 @@
+---
+import { FaGithub } from 'react-icons/fa/index';
+
+import { SpecialButton } from './special-button';
+import { Container } from './container';
+---
+
+<div class="source">
+  <Container>
+    <div class="wrapper">
+      <div class="iconContainer">
+        <div class="icon">
+          <FaGithub />
+        </div>
+      </div>
+
+      <h2 class="title"><span data-i18n="source.title">关于来源</span></h2>
+      <p class="desc" data-i18n="source.desc">
+        当前版本先保留来源说明。正式上线前，需要逐个确认音频素材和场景图片的授权记录。
+      </p>
+
+      <div class="button">
+        <SpecialButton href="https://github.com/remvze/moodist">
+          <span data-i18n="source.button">查看原始项目</span>
+        </SpecialButton>
+      </div>
+    </div>
+  </Container>
+</div>
+
+<style>
+  .source {
+    margin-top: 32px;
+
+    & .wrapper {
+      position: relative;
+      padding: 26px 20px;
+      overflow: hidden;
+      background: linear-gradient(var(--color-neutral-100), transparent);
+      border: 1px solid var(--color-neutral-200);
+      border-radius: 8px;
+
+      &::after {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 70%;
+        height: 1px;
+        content: '';
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--color-neutral-400),
+          transparent
+        );
+        transform: translateX(-50%);
+      }
+    }
+
+    & .iconContainer {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+
+      & .icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 45px;
+        height: 45px;
+        font-size: var(--font-base);
+        color: var(--color-foreground-subtle);
+        background: var(--color-neutral-50);
+        border: 1px solid var(--color-neutral-200);
+        border-radius: 50%;
+      }
+    }
+
+    & .title {
+      font-family: var(--font-display);
+      font-size: var(--font-md);
+      font-weight: 600;
+      text-align: center;
+
+      & span {
+        background: linear-gradient(
+          135deg,
+          var(--color-foreground),
+          var(--color-foreground-subtle)
+        );
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+    & .desc {
+      margin-top: 8px;
+      font-size: var(--font-sm);
+      color: var(--color-foreground-subtle);
+      text-align: center;
+    }
+
+    .button {
+      display: flex;
+      justify-content: center;
+      margin: 16px auto 0;
+    }
+  }
+</style>

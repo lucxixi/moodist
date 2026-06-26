@@ -1,0 +1,50 @@
+---
+import { pwaInfo } from 'virtual:pwa-info'; // eslint-disable-line
+
+import { Reload } from '@/components/reload';
+
+import { count } from '@/lib/sounds';
+
+import '@/styles/global.css';
+
+interface Props {
+  description?: string;
+  title?: string;
+}
+
+const title = Astro.props.title || 'Moodist: 专注与放松的氛围声';
+const description =
+  Astro.props.description ||
+  `Moodist 是一个轻量氛围声网页，提供 ${count()} 种可叠加声音，帮助你为专注、阅读、休息和睡前时刻调出合适的声音背景。`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width" name="viewport" />
+    <meta content={Astro.generator} name="generator" />
+    <meta content="#18181b" name="theme-color" />
+    <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+
+    <title>{title}</title>
+    <meta content={title} name="title" />
+    <meta content={description} name="description" />
+
+    <meta content={title} property="og:title" />
+    <meta content={description} property="og:description" />
+    <meta content="Moodist" property="og:site_name" />
+    <meta content="https://moodist.app" property="og:url" />
+    <meta content="website" property="og:type" />
+    <meta content="https://moodist.app/og.png" property="og:image" />
+
+    <meta content="summary_large_image" name="twitter:card" />
+
+    {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+  </head>
+  <body>
+    <slot />
+
+    <Reload client:load />
+  </body>
+</html>
